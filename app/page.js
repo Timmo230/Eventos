@@ -1,65 +1,150 @@
-import Image from "next/image";
+import Link from "next/link";
+import { events } from "./data/events";
+
+const featuredEvents = events.slice(0, 3);
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="bg-body-tertiary">
+      <div
+        id="carouselExampleCaptions"
+        className="carousel slide carousel-hero"
+        style={{ marginTop: 58 }}
+      >
+        <div className="carousel-indicators">
+          <button
+            type="button"
+            data-bs-target="#carouselExampleCaptions"
+            data-bs-slide-to={0}
+            className="active"
+            aria-current="true"
+            aria-label="Slide 1"
+          />
+          <button
+            type="button"
+            data-bs-target="#carouselExampleCaptions"
+            data-bs-slide-to={1}
+            aria-label="Slide 2"
+          />
+          <button
+            type="button"
+            data-bs-target="#carouselExampleCaptions"
+            data-bs-slide-to={2}
+            aria-label="Slide 3"
+          />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+
+        <div className="carousel-inner">
+          <div className="carousel-item active">
+            <img
+              src="/img/carrousel/carousel-conference-talk-audience.webp"
+              className="d-block w-100 carousel-hero-image"
+              alt="Ponencia ante una audiencia"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <div className="carousel-caption d-none d-md-block text-start">
+              <h2>Experiencias para eventos profesionales</h2>
+              <p>
+                Espacios, ponencias y produccion para encuentros que necesitan
+                presencia y claridad.
+              </p>
+            </div>
+          </div>
+
+          <div className="carousel-item">
+            <img
+              src="/img/carrousel/carousel-corporate-conference-audience.webp"
+              className="d-block w-100 carousel-hero-image"
+              alt="Asistentes en una conferencia corporativa"
+            />
+            <div className="carousel-caption d-none d-md-block text-start">
+              <h2>Congresos y summits de marca</h2>
+              <p>
+                Un mockup pensado para presentar eventos corporativos con una
+                imagen sobria.
+              </p>
+            </div>
+          </div>
+
+          <div className="carousel-item">
+            <img
+              src="/img/carrousel/carousel-event-stage-auditorium.webp"
+              className="d-block w-100 carousel-hero-image"
+              alt="Auditorio listo para un evento"
+            />
+            <div className="carousel-caption d-none d-md-block text-start">
+              <h2>Escenarios preparados para gran formato</h2>
+              <p>
+                Ideal para mostrar lanzamientos, auditorios y producciones con
+                puesta en escena.
+              </p>
+            </div>
+          </div>
         </div>
-      </main>
+
+        <button
+          className="carousel-control-prev"
+          type="button"
+          data-bs-target="#carouselExampleCaptions"
+          data-bs-slide="prev"
+        >
+          <span className="carousel-control-prev-icon" aria-hidden="true" />
+          <span className="visually-hidden">Previous</span>
+        </button>
+        <button
+          className="carousel-control-next"
+          type="button"
+          data-bs-target="#carouselExampleCaptions"
+          data-bs-slide="next"
+        >
+          <span className="carousel-control-next-icon" aria-hidden="true" />
+          <span className="visually-hidden">Next</span>
+        </button>
+      </div>
+
+      <div className="py-5">
+        <section className="container">
+          <div className="mb-4">
+            <h2 className="fw-bold">Eventos destacados</h2>
+            <p className="text-secondary mb-0">
+              Una seleccion visual para el mockup de la plataforma.
+            </p>
+          </div>
+
+          <div className="row g-4">
+            {featuredEvents.map((event) => (
+              <div className="col-12 col-md-6 col-lg-4" key={event.title}>
+                <article className="card h-100 shadow-sm border-0">
+                  <img
+                    src={event.image}
+                    className="card-img-top"
+                    alt={event.title}
+                  />
+                  <div className="card-body d-flex flex-column">
+                    <h5 className="card-title">{event.title}</h5>
+                    <p className="text-uppercase small text-secondary mb-2">
+                      {event.date}
+                    </p>
+                    <p className="card-text text-secondary">
+                      {event.description}
+                    </p>
+                    <Link
+                      href={`/eventos/${event.slug}`}
+                      className="btn btn-dark mt-auto"
+                    >
+                      Ver detalles
+                    </Link>
+                  </div>
+                </article>
+              </div>
+            ))}
+          </div>
+          <div className="mt-4">
+            <Link href="/eventos" className="btn btn-outline-dark">
+              Ver todos los eventos
+            </Link>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }
